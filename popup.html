@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="asset/Icon/icon48.png" alt="">
+    <h1>Addon Reloader</h1>
+  </header>
+
+  <div class="bar">
+    <svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <label for="interval">確認間隔</label>
+    <input type="number" id="interval" min="0.5" step="0.5">
+    <span>分</span>
+    <button id="checkNow" class="primary">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>
+      今すぐ確認
+    </button>
+    <label class="switch">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+      Reloadを有効
+    </label>
+    <span class="count" id="count">0</span>
+  </div>
+
+  <div class="bar">
+    <svg viewBox="0 0 24 24" class="ico"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg>
+    <label for="volume">エラー音量</label>
+    <input type="range" id="volume" min="0" max="100" step="5">
+    <output id="volumeValue" for="volume"></output>
+  </div>
+
+  <details class="exclude">
+    <summary>除外設定</summary>
+    <label for="excludes">除外フォルダ</label>
+    <textarea id="excludes" rows="3" placeholder="1行に1つ(カンマ区切りも可)&#10;例: dist-*&#10;例: src/test"></textarea>
+    <div class="hint">node_modules、.git、.claude、_metadata は常に除外します。</div>
+    <div class="label">除外中のアドオン(開発完了)</div>
+    <div id="hidden"></div>
+  </details>
+
+  <main class="grid" id="list"></main>
+
+  <dialog id="detail"></dialog>
+
+  <script src="popup.js"></script>
+</body>
+</html>

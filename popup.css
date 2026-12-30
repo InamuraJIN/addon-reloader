@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+body {
+  width: 500px; margin: 0; padding: 14px;
+  font: 13px system-ui, "Yu Gothic UI", "Meiryo", sans-serif;
+  color: #1f2430; background: #f5f7fa;
+}
+/* 詳細を開いたときにポップアップの高さが足りなくならないように */
+body:has(dialog[open]) { min-height: 480px; }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+header img { width: 28px; height: 28px; }
+h1 { font-size: 18px; margin: 0; }
+.ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; white-space: nowrap; }
+.bar input[type=number] { width: 56px; padding: 5px 6px; font: inherit; border: 1px solid #cfd5df; border-radius: 8px; }
+.bar input[type=range] { flex: 1; accent-color: #2563d9; cursor: pointer; }
+.bar output { width: 38px; text-align: right; color: #5a6272; font-size: 12px; }
+button { font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.primary {
+  display: flex; align-items: center; gap: 5px; margin-left: 4px; padding: 7px 11px;
+  color: #fff; background: #2563d9; border: 0; border-radius: 8px; font-weight: 600;
+}
+
+.switch { display: flex; align-items: center; gap: 6px; margin-left: auto; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.slider { width: 36px; height: 20px; border-radius: 10px; background: #c7cdd8; position: relative; transition: background .15s; }
+.slider::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + .slider { background: #2563d9; }
+.switch input:checked + .slider::after { transform: translateX(16px); }
+.switch input:focus-visible + .slider { outline: 2px solid #2563d9; outline-offset: 2px; }
+.count { min-width: 22px; padding: 1px 7px; border-radius: 11px; background: #e3e7ee; color: #5a6272; font-size: 12px; text-align: center; }
+
+.exclude { margin-bottom: 10px; }
+.exclude summary { cursor: pointer; color: #5a6272; margin-bottom: 4px; }
+.exclude label, .exclude .label { display: block; margin-top: 6px; font-weight: 600; font-size: 12px; }
+.exclude textarea { width: 100%; margin-top: 4px; padding: 7px; font: 12px ui-monospace, Consolas, monospace; border: 1px solid #cfd5df; border-radius: 8px; resize: vertical; }
+.hint { color: #7b8393; font-size: 11px; }
+.hidden-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; }
+.small { padding: 3px 10px; font-size: 12px; border: 1px solid #cfd5df; border-radius: 7px; background: #fff; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-height: 410px; overflow-y: auto; align-content: start; }
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px; min-width: 0;
+  background: #fff; border: 1px solid #d9dee7; border-radius: 12px; box-shadow: 0 1px 3px rgba(20, 30, 50, .06); cursor: pointer;
+}
+/* Reloadが無効の間はグレー表示(操作はできる) */
+.grid.paused { filter: grayscale(1); opacity: .55; }
+.card:hover { border-color: #9db6ee; }
+.card.off { background: transparent; border-style: dashed; box-shadow: none; }
+.card .check { position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; margin: 0; accent-color: #2563d9; cursor: pointer; }
+.addon-icon { width: 44px; height: 44px; object-fit: contain; }
+
+/* 長い名前は中央を省略して、最初と最後を見せる */
+.name { display: flex; font-size: 13px; font-weight: 700; white-space: pre; min-width: 0; }
+.name .head { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.name .tail { flex: none; }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; color: #5a6272; white-space: nowrap; }
+.pill { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 12px; border: 1px solid; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.ok { color: #1d8a52; background: #e6f7ee; border-color: #b7e6cc; }
+.pill.stop, .pill.none { color: #6b7280; background: #eef0f4; border-color: #d9dee7; }
+.pill.err { color: #c0392b; background: #fdecea; border-color: #f5c6c0; }
+
+.reload { position: absolute; top: 34px; right: 7px; display: flex; padding: 5px; border: 1px solid #cfd5df; border-radius: 7px; background: #fff; color: #5a6272; visibility: hidden; }
+.card.off .reload, .card:hover .reload, .reload:focus-visible { visibility: visible; }
+.empty { grid-column: 1 / -1; color: #7b8393; }
+
+dialog { width: 460px; max-height: 440px; padding: 14px; border: 1px solid #cfd5df; border-radius: 12px; color: inherit; overflow-y: auto; }
+dialog::backdrop { background: rgba(20, 30, 50, .35); }
+dialog h2 { margin: 0 0 4px; font-size: 15px; overflow-wrap: anywhere; }
+dialog h3 { margin: 12px 0 4px; font-size: 12px; }
+dialog ul { margin: 0; padding: 0; list-style: none; font: 12px ui-monospace, Consolas, monospace; }
+dialog li { padding: 1px 0; overflow-wrap: anywhere; }
+.meta { font-size: 11px; color: #7b8393; overflow-wrap: anywhere; }
+.error { font-size: 12px; color: #c0392b; overflow-wrap: anywhere; }
+.path { width: 100%; margin-top: 6px; padding: 5px 7px; font-size: 12px; border: 1px solid #cfd5df; border-radius: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.actions .close { margin-left: auto; }
