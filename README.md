@@ -5,9 +5,9 @@
 ![Addon Reloaderの画面](docs/screenshot.png)
 
 ## インストール
-1. [Releases](../../releases) から最新の ZIP をダウンロードして展開
+1. [ZIP をダウンロード](https://github.com/InamuraJIN/addon-reloader/archive/refs/heads/main.zip)して展開
 2. `chrome://extensions` を開き「デベロッパーモード」をオン
-3. 「パッケージ化されていない拡張機能を読み込む」で、展開したフォルダを選択
+3. 「パッケージ化されていない拡張機能を読み込む」で、展開したフォルダ(`manifest.json` が入っているフォルダ)を選択
 4. 「詳細」で **「ファイルのURLへのアクセスを許可する」をオン**(必須)
 
 ## 使い方
